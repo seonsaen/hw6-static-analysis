@@ -1,0 +1,86 @@
+name: Static analysis
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  REPORTS_DIR: reports
+  REPORT_FILE: static-analysis-report.md
+
+jobs:
+  static-analysis:
+    name: Static analysis chain + tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Set up Java (local test server for system tests)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install project dependencies and analyzers
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+          chmod +x ci/run_check.sh
+
+      - name: "1. black (src, --check --diff)"
+        run: ci/run_check.sh 1_black "black" black --check --diff src
+
+      - name: "2. flake8 (src, без CCR001)"
+        run: ci/run_check.sh 2_flake8 "flake8" flake8 src --extend-ignore=CCR001
+
+      - name: "3. flake8-cognitive-complexity (src, порог 7)"
+        run: >
+          ci/run_check.sh 3_cognitive "flake8-cognitive-complexity"
+          flake8 src --select=CCR001 --max-cognitive-complexity=7
+
+      - name: "4. pyrefly (pyrefly.toml из архива)"
+        run: ci/run_check.sh 4_pyrefly "pyrefly" pyrefly check --config pyrefly.toml
+
+      - name: "5. vulture (src + белый список)"
+        run: ci/run_check.sh 5_vulture "vulture" vulture src vulture_whitelist.py
+
+      - name: "6. bandit (src, без фильтрации по уровню)"
+        run: ci/run_check.sh 6_bandit "bandit" bandit -r src
+
+      - name: "7. pytest"
+        run: ci/run_check.sh 7_pytest "pytest" python -m pytest -v
+
+      - name: Build markdown report
+        if: always()
+        run: |
+          python ci/build_report.py "$REPORTS_DIR" "$REPORT_FILE"
+          cat "$REPORT_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: static-analysis-report
+          path: |
+            ${{ env.REPORT_FILE }}
+            ${{ env.REPORTS_DIR }}/
+          if-no-files-found: error

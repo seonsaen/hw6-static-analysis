@@ -1,0 +1,174 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.18
+Run started:2026-12-07 19:12:44.553628+00:00
+
+Test results:
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/ru/hse/Account.py:15:12
+14	
+15	        r = random.Random(hash(login))
+16	        for i in range(len(self._private_key)):
+
+--------------------------------------------------
+>> Issue: [B403:blacklist] Consider possible security implications associated with pickle module.
+   Severity: Low   Confidence: High
+   CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b403-import-pickle
+   Location: src/ru/hse/OperationResponse.py:2:0
+1	import base64
+2	import pickle
+3	from typing import Any, Optional, Union
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/ru/hse/client/ApiClient.py:4:0
+3	
+4	import subprocess
+5	import requests
+
+--------------------------------------------------
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Severity: Medium   Confidence: Low
+   CWE: CWE-400 (https://cwe.mitre.org/data/definitions/400.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b113_request_without_timeout.html
+   Location: src/ru/hse/client/ApiClient.py:25:23
+24	        try:
+25	            response = requests.post(
+26	                f"{self.connection_uri}/account/withdraw",
+27	                json=json_body,
+28	                headers=headers
+29	            )
+30	            response.raise_for_status()
+
+--------------------------------------------------
+>> Issue: [B501:request_with_no_cert_validation] Call to requests with verify=False disabling SSL certificate checks, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-295 (https://cwe.mitre.org/data/definitions/295.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b501_request_with_no_cert_validation.html
+   Location: src/ru/hse/client/ApiClient.py:53:23
+52	                headers=headers,
+53	                verify=False,
+54	            )
+55	            response.raise_for_status()
+56	            return OperationResponse.from_string(response.text)
+57	        except requests.ConnectionError as ce:
+58	            return OperationResponse(OperationResponse.CONNECTION_ERROR, str(ce))
+59	        except Exception as e:
+
+--------------------------------------------------
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Severity: Medium   Confidence: Low
+   CWE: CWE-400 (https://cwe.mitre.org/data/definitions/400.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b113_request_without_timeout.html
+   Location: src/ru/hse/client/ApiClient.py:49:23
+48	        try:
+49	            response = requests.post(
+50	                f"{self.connection_uri}/account/deposit",
+51	                json=json_body,
+52	                headers=headers,
+53	                verify=False,
+54	            )
+55	            response.raise_for_status()
+
+--------------------------------------------------
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Severity: Medium   Confidence: Low
+   CWE: CWE-400 (https://cwe.mitre.org/data/definitions/400.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b113_request_without_timeout.html
+   Location: src/ru/hse/client/ApiClient.py:69:23
+68	        try:
+69	            response = requests.post(f"{self.connection_uri}/account/balance", json=json_body, headers=headers)
+70	            response.raise_for_status()
+
+--------------------------------------------------
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Severity: Medium   Confidence: Low
+   CWE: CWE-400 (https://cwe.mitre.org/data/definitions/400.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b113_request_without_timeout.html
+   Location: src/ru/hse/client/ApiClient.py:81:23
+80	        try:
+81	            response = requests.post(
+82	                f"{self.connection_uri}/register",
+83	                json=data,
+84	                headers=headers
+85	            )
+86	            response.raise_for_status()
+
+--------------------------------------------------
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html
+   Location: src/ru/hse/client/ApiClient.py:94:15
+93	    def ping_server(self, host: str):
+94	        return subprocess.Popen(f"ping -1 {host}", shell=True)
+95	    
+
+--------------------------------------------------
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html
+   Location: src/ru/hse/client/ApiClient.py:97:15
+96	    def ping(self, host: str, retry_count: int) -> bool:
+97	        proc = subprocess.Popen(f"ping -c 1 {host}", shell=True)
+98	        return proc.wait() == 0
+
+--------------------------------------------------
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Severity: Medium   Confidence: Low
+   CWE: CWE-400 (https://cwe.mitre.org/data/definitions/400.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b113_request_without_timeout.html
+   Location: src/ru/hse/client/ApiClient.py:105:23
+104	        try:
+105	            response = requests.post(
+106	                f"{self.connection_uri}/login",
+107	                json=data,
+108	                headers=headers
+109	            )
+110	
+
+--------------------------------------------------
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Severity: Medium   Confidence: Low
+   CWE: CWE-400 (https://cwe.mitre.org/data/definitions/400.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b113_request_without_timeout.html
+   Location: src/ru/hse/client/ApiClient.py:125:23
+124	        try:
+125	            response = requests.post(
+126	                f"{self.connection_uri}/account/logout",
+127	                json=json_body,
+128	                headers=headers
+129	            )
+130	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 607
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 3
+		Medium: 6
+		High: 3
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 6
+		Medium: 0
+		High: 6
+Files skipped (1):
+	src/ru/hse/client/AccountManager.py (syntax error while parsing AST from file)
+exit 1

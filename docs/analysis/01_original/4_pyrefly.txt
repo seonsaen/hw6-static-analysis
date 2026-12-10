@@ -1,0 +1,211 @@
+ INFO Checking project configured at `pyrefly.toml`
+ERROR Could not find name `random` [unknown-name]
+  --> src/ru/hse/Account.py:15:13
+   |
+15 |         r = random.Random(hash(login))
+   |             ^^^^^^
+ERROR Cannot set item in `list[None]` [unsupported-operation]
+  --> src/ru/hse/Account.py:17:13
+   |
+17 |             self._private_key[i] = f"{r.getrandbits(64)} {r.random()}"
+   |             ^^^^^^^^^^^^^^^^^^^^
+  No matching overload found for function `list.__setitem__` called with arguments: (int, str)
+  Possible overloads:
+    (key: SupportsIndex, value: None, /) -> None [closest match]
+    (key: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], value: Iterable[None], /) -> None
+  Argument `str` is not assignable to parameter `value` with type `None` in function `list.__setitem__`
+ERROR Expected a callable, got `str` [not-callable]
+   --> src/ru/hse/OperationResponse.py:103:20
+    |
+103 |             return sb()
+    |                    ^^
+ERROR Instance method `helper_function` must accept the instance as its first positional parameter [bad-function-definition]
+   --> src/ru/hse/OperationResponse.py:114:9
+    |
+114 |     def helper_function():
+    |         ^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `register_exception` [missing-attribute]
+  --> src/ru/hse/client/AccountManager.py:42:13
+   |
+42 |             self.register_exception(OperationException(OperationResponse(code=OperationResponse.NULL_ARGUMENT)))
+   |             ^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `register_exception` [missing-attribute]
+  --> src/ru/hse/client/AccountManager.py:48:17
+   |
+48 |                 self.register_exception(OperationException(OperationResponse(code=OperationResponse.ALREADY_INITIATED)))
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `call_register` [missing-attribute]
+  --> src/ru/hse/client/AccountManager.py:52:24
+   |
+52 |             response = self.call_register(login, hashed)
+   |                        ^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `register_exception` [missing-attribute]
+  --> src/ru/hse/client/AccountManager.py:63:25
+   |
+63 |                         self.register_exception(OperationException(response))
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `register_exception` [missing-attribute]
+  --> src/ru/hse/client/AccountManager.py:65:25
+   |
+65 |                         self.register_exception(OperationException(OperationResponse.INCORRECT_RESPONSE, response))
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Expected 1 positional argument, got 2 in function `ru.hse.OperationException.OperationException.__init__` [bad-argument-count]
+  --> src/ru/hse/client/AccountManager.py:65:106
+   |
+65 |                         self.register_exception(OperationException(OperationResponse.INCORRECT_RESPONSE, response))
+   |                                                                                                          ^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `register_exception` [missing-attribute]
+  --> src/ru/hse/client/AccountManager.py:70:13
+   |
+70 |             self.register_exception(OperationException(OperationResponse(code=OperationResponse.NULL_ARGUMENT)))
+   |             ^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `register_exception` [missing-attribute]
+  --> src/ru/hse/client/AccountManager.py:76:17
+   |
+76 | ...   self.register_exception(OperationException(OperationResponse(code=OperationResponse.ALREADY_LOGGED, body=active_account.active...
+   |       ^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `call_login` [missing-attribute]
+  --> src/ru/hse/client/AccountManager.py:80:24
+   |
+80 |             response = self.call_login(login, hashed)
+   |                        ^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `register_exception` [missing-attribute]
+  --> src/ru/hse/client/AccountManager.py:92:25
+   |
+92 |                         self.register_exception(OperationException(response))
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `register_exception` [missing-attribute]
+  --> src/ru/hse/client/AccountManager.py:94:25
+   |
+94 |                         self.register_exception(OperationException(OperationResponse.INCORRECT_RESPONSE, response))
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Expected 1 positional argument, got 2 in function `ru.hse.OperationException.OperationException.__init__` [bad-argument-count]
+  --> src/ru/hse/client/AccountManager.py:94:106
+   |
+94 |                         self.register_exception(OperationException(OperationResponse.INCORRECT_RESPONSE, response))
+   |                                                                                                          ^^^^^^^^
+ERROR Function declared to return `OperationResponse`, but one or more paths are missing an explicit `return` [bad-return]
+  --> src/ru/hse/client/AccountManager.py:97:55
+   |
+97 | def call_register(self, login: str, password: str) -> OperationResponse:
+   |                                                       ^^^^^^^^^^^^^^^^^
+ERROR Parse error: unindent does not match any outer indentation level [parse-error]
+   --> src/ru/hse/client/AccountManager.py:117:1
+    |
+117 |     def call_login(self, login: str, password: str) -> OperationResponse:
+    | ^^^^
+ERROR Function declared to return `OperationResponse`, but one or more paths are missing an explicit `return` [bad-return]
+   --> src/ru/hse/client/AccountManager.py:117:56
+    |
+117 |     def call_login(self, login: str, password: str) -> OperationResponse:
+    |                                                        ^^^^^^^^^^^^^^^^^
+ERROR Parse error: unindent does not match any outer indentation level [parse-error]
+   --> src/ru/hse/client/AccountManager.py:138:1
+    |
+138 |     def call_logout(self, account: Account) -> OperationResponse:
+    | ^^^^
+ERROR Function declared to return `OperationResponse`, but one or more paths are missing an explicit `return` [bad-return]
+   --> src/ru/hse/client/AccountManager.py:138:48
+    |
+138 |     def call_logout(self, account: Account) -> OperationResponse:
+    |                                                ^^^^^^^^^^^^^^^^^
+ERROR Parse error: unindent does not match any outer indentation level [parse-error]
+   --> src/ru/hse/client/AccountManager.py:153:5
+    |
+153 |     def logout(self, account: Account) -> bool:
+    |     ^
+ERROR Function declared to return `bool`, but one or more paths are missing an explicit `return` [bad-return]
+   --> src/ru/hse/client/AccountManager.py:153:43
+    |
+153 |     def logout(self, account: Account) -> bool:
+    |                                           ^^^^
+ERROR Missing argument `resp` in function `ru.hse.OperationException.OperationException.__init__` [missing-argument]
+   --> src/ru/hse/client/AccountManager.py:174:63
+    |
+174 |                     self.register_exception(OperationException(code=OperationResponse.INCORRECT_RESPONSE, body=response))
+    |                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Unexpected keyword argument `code` in function `ru.hse.OperationException.OperationException.__init__` [unexpected-keyword]
+   --> src/ru/hse/client/AccountManager.py:174:64
+    |
+174 |                     self.register_exception(OperationException(code=OperationResponse.INCORRECT_RESPONSE, body=response))
+    |                                                                ^^^^
+ERROR Unexpected keyword argument `body` in function `ru.hse.OperationException.OperationException.__init__` [unexpected-keyword]
+   --> src/ru/hse/client/AccountManager.py:174:107
+    |
+174 |                     self.register_exception(OperationException(code=OperationResponse.INCORRECT_RESPONSE, body=response))
+    |                                                                                                           ^^^^
+ERROR Parse error: unindent does not match any outer indentation level [parse-error]
+   --> src/ru/hse/client/AccountManager.py:177:1
+    |
+177 |     def register_exception(self, exception: OperationException):
+    | ^^^^
+ERROR Parse error: unindent does not match any outer indentation level [parse-error]
+   --> src/ru/hse/client/AccountManager.py:181:5
+    |
+181 |     def get_exceptions(self) -> Collection[OperationException]:
+    |     ^
+ERROR Parse error: Expected dedent, found end of file [parse-error]
+   --> src/ru/hse/client/AccountManager.py:184:1
+    |
+184 |
+    | ^
+ WARN Cannot find type stubs for module `requests` [untyped-import]
+ --> src/ru/hse/client/ApiClient.py:5:8
+  |
+5 | import requests
+  |        ^^^^^^^^
+  Hint: install the `types-requests` package
+ERROR Could not find name `timeout` [unknown-name]
+  --> src/ru/hse/client/ApiClient.py:31:16
+   |
+31 |             if timeout == -999:
+   |                ^^^^^^^
+ERROR Argument `Literal['5']` is not assignable to parameter `seconds` with type `SupportsIndex | float` in function `time.sleep` [bad-argument-type]
+  --> src/ru/hse/client/ApiClient.py:33:28
+   |
+33 |                 time.sleep("5")
+   |                            ^^^
+  Protocol `SupportsIndex` requires attribute `__index__`
+ERROR Class member `ApiClient.deposit` overrides parent class `IAccountDataSource` in an inconsistent manner [bad-override-param-name]
+  --> src/ru/hse/client/ApiClient.py:41:9
+   |
+41 |     def deposit(self, login, session, amount):
+   |         ^^^^^^^
+  Got parameter name `amount`, expected `balance`
+ERROR Object of class `AccountManager` has no attribute `get_exceptions` [missing-attribute]
+  --> src/ru/hse/client/Client.py:20:20
+   |
+20 |         size = len(self.account_manager.get_exceptions())
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `get_exceptions` [missing-attribute]
+  --> src/ru/hse/client/Client.py:23:19
+   |
+23 |             exs = self.account_manager.get_exceptions()[size:]
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `get_exceptions` [missing-attribute]
+  --> src/ru/hse/client/Client.py:37:20
+   |
+37 |         size = len(self.account_manager.get_exceptions())
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `get_exceptions` [missing-attribute]
+  --> src/ru/hse/client/Client.py:40:19
+   |
+40 |             exs = self.account_manager.get_exceptions()[size:]
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `get_exceptions` [missing-attribute]
+  --> src/ru/hse/client/Client.py:55:20
+   |
+55 |         size = len(self.account_manager.get_exceptions())
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `logout` [missing-attribute]
+  --> src/ru/hse/client/Client.py:56:18
+   |
+56 |         result = self.account_manager.logout(account)
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Object of class `AccountManager` has no attribute `get_exceptions` [missing-attribute]
+  --> src/ru/hse/client/Client.py:58:19
+   |
+58 |             exs = self.account_manager.get_exceptions()[size:]
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ INFO 39 errors (1 warning)
+exit 1

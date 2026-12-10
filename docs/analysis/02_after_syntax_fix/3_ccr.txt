@@ -1,0 +1,5 @@
+src/ru/hse/Account.py:25:5: CCR001 Cognitive complexity is too high (11 > 7)
+src/ru/hse/Account.py:49:5: CCR001 Cognitive complexity is too high (8 > 7)
+src/ru/hse/Account.py:69:5: CCR001 Cognitive complexity is too high (9 > 7)
+src/ru/hse/OperationResponse.py:56:5: CCR001 Cognitive complexity is too high (8 > 7)
+exit 1

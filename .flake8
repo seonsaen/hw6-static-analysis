@@ -1,0 +1,4 @@
+[flake8]
+# Длина строки как у black (88), иначе flake8 (E501) конфликтует с black
+max-line-length = 88
+exclude = .git,__pycache__,.venv,venv,build,dist
