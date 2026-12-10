@@ -46,8 +46,8 @@ jobs:
           pip install -r requirements.txt -r requirements-dev.txt
           chmod +x ci/run_check.sh
 
-      - name: "1. black (src, --check --diff)"
-        run: ci/run_check.sh 1_black "black" black --check --diff src
+      - name: "1. black (--check --diff)"
+        run: ci/run_check.sh 1_black "black" black --check --diff .
 
       - name: "2. flake8 (src, без CCR001)"
         run: ci/run_check.sh 2_flake8 "flake8" flake8 src --extend-ignore=CCR001

@@ -78,4 +78,4 @@ tests/ru/hse/client/TestServerlessClientIntegrationData.py::TestServerlessClient
 tests/ru/hse/client/TestServerlessClientIntegrationData.py::TestServerlessClientIntegrationData::test_client_withdraw_exceptions_get_balance[11] PASSED [ 98%]
 tests/ru/hse/client/TestServerlessClientIntegrationData.py::TestServerlessClientIntegrationData::test_client_withdraw_exceptions_get_balance[5] PASSED [100%]
 
-============================== 71 passed in 8.61s ==============================
+============================== 71 passed in 6.88s ==============================
